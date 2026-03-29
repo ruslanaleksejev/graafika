@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Eraser Mode</title>
+    <style>
+        body { background: url('https://picsum.photos/1200/800?blur=5') center/cover; height: 100vh; margin: 0; padding: 50px; font-family: sans-serif; overflow: hidden; }
+        .konteiner { display: flex; flex-wrap: wrap; gap: 15px; }
+        .element {
+            width: 150px; height: 100px; background: white;
+            border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            user-select: none;
+        }
+        .element.kustutatud { opacity: 0; transform: scale(0.8); pointer-events: none; }
+        .taasta-nupp { position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; display: none; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <button id="taastaNupp" class="taasta-nupp">Taasta elemendid</button>
+    
+    <div class="konteiner">
+        </div>
+
+    <script>
+        const konteiner = document.querySelector('.konteiner');
+        const taastaNupp = document.getElementById('taastaNupp');
+
+        // Loome 50 elementi
+        for (let i = 1; i <= 50; i++) {
+            const el = document.createElement('div');
+            el.className = 'element';
+            el.textContent = `Plokk ${i}`;
+            konteiner.appendChild(el);
+        }
+
+        // Kustutamise loogika
+        window.addEventListener('mouseover', (e) => {
+            if (e.target.classList.contains('element')) {
+                e.target.classList.add('kustutatud');
+                taastaNupp.style.display = 'block';
+            }
+        });
+
+        // Taastamise loogika
+        taastaNupp.addEventListener('click', () => {
+            document.querySelectorAll('.element').forEach(el => el.classList.remove('kustutatud'));
+            taastaNupp.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Graafika Labor - 20 Eksperimenti</title>
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --card-bg: #161b2b;
+            --accent: #00f2ff;
+            --accent-glow: rgba(0, 242, 255, 0.3);
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00f2ff, #7000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .card .number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            opacity: 0.5;
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* Анимация полоски при наведении */
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .card:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JS Graafika Labor</h1>
+    <p class="subtitle">20 interaktiivset JavaScripti ja graafika eksperimenti</p>
+
+    <div class="grid">
+        <a href="jäljed.html" class="card">
+            <div class="number">01</div>
+            <div class="icon">✨</div>
+            <div class="title">Kursori jäljed</div>
+            <div class="desc">Sädelevad osakesed liikumisel.</div>
+        </a>
+
+        <a href="magnetnupud.html" class="card">
+            <div class="number">02</div>
+            <div class="icon">🧲</div>
+            <div class="title">Magnetnupud</div>
+            <div class="desc">Nupud, mis tõmbuvad hiire poole.</div>
+        </a>
+
+        <a href="taust.html" class="card">
+            <div class="number">03</div>
+            <div class="icon">🌈</div>
+            <div class="title">Dünaamiline taust</div>
+            <div class="desc">Värvi muutus hiire asukoha järgi.</div>
+        </a>
+
+        <a href="plahvatus.html" class="card">
+            <div class="number">04</div>
+            <div class="icon">💥</div>
+            <div class="title">Klõpsu plahvatus</div>
+            <div class="desc">Lendavad osakesed igal klõpsul.</div>
+        </a>
+
+        <a href="skaleerimine.html" class="card">
+            <div class="number">05</div>
+            <div class="icon">🔍</div>
+            <div class="title">Kerimise skaleerimine</div>
+            <div class="desc">Suuruse muutumine sirvimisel.</div>
+        </a>
+
+        <a href="teema.html" class="card">
+            <div class="number">06</div>
+            <div class="icon">🔊</div>
+            <div class="title">Teema heliga</div>
+            <div class="desc">Klõpsatusega teema vahetus.</div>
+        </a>
+
+        <a href="glitch.html" class="card">
+            <div class="number">07</div>
+            <div class="icon">📺</div>
+            <div class="title">Glitch-efekt</div>
+            <div class="desc">Pildi visuaalsed moonutused.</div>
+        </a>
+
+        <a href="raputa.html" class="card">
+            <div class="number">08</div>
+            <div class="icon">📳</div>
+            <div class="title">Raputa puhtaks</div>
+            <div class="desc">Kukutab elemendid raputamisel.</div>
+        </a>
+
+        <a href="kursor.html" class="card">
+            <div class="number">09</div>
+            <div class="icon">🎯</div>
+            <div class="title">Kohandatud kursor</div>
+            <div class="desc">Pöörlev graafiline kursor.</div>
+        </a>
+
+        <a href="kummitus.html" class="card">
+            <div class="number">10</div>
+            <div class="icon">👻</div>
+            <div class="title">Trükkimise kummitus</div>
+            <div class="desc">Teksti viivitusega ilmumine.</div>
+        </a>
+
+        <a href="kleebis.html" class="card">
+            <div class="number">11</div>
+            <div class="icon">🍦</div>
+            <div class="title">Sticker Slap</div>
+            <div class="desc">Kleebiste panemine klõpsuga.</div>
+        </a>
+
+        <a href="varv.html" class="card">
+            <div class="number">12</div>
+            <div class="icon">🎨</div>
+            <div class="title">Color Splash</div>
+            <div class="desc">Kasvav värvilaik hiire all.</div>
+        </a>
+
+        <a href="lohistamine.html" class="card">
+            <div class="number">13</div>
+            <div class="icon">⛓️</div>
+            <div class="title">Laisk lohistamine</div>
+            <div class="desc">Inertsiga liikumise efekt.</div>
+        </a>
+
+        <a href="kaos.html" class="card">
+            <div class="number">14</div>
+            <div class="icon">🌀</div>
+            <div class="title">Auto-kaos</div>
+            <div class="desc">Elementide sujuv pöörlemine.</div>
+        </a>
+
+        <a href="filter.html" class="card">
+            <div class="number">15</div>
+            <div class="icon">🖼️</div>
+            <div class="title">Filtri vahetus</div>
+            <div class="desc">Neoonneovert filter hoveril.</div>
+        </a>
+
+        <a href="vari.html" class="card">
+            <div class="number">16</div>
+            <div class="icon">☀️</div>
+            <div class="title">Varju järgimine</div>
+            <div class="desc">Päikese efekti vari tekstil.</div>
+        </a>
+
+        <a href="kihid.html" class="card">
+            <div class="number">17</div>
+            <div class="icon">📚</div>
+            <div class="title">Z-Index Shuffle</div>
+            <div class="desc">Elementide toomine esiplaanile.</div>
+        </a>
+
+        <a href="kustutaja.html" class="card">
+            <div class="number">18</div>
+            <div class="icon">🧼</div>
+            <div class="title">Eraser Mode</div>
+            <div class="desc">Elementide kustutamine hiirega.</div>
+        </a>
+
+        <a href="klaver.html" class="card">
+            <div class="number">19</div>
+            <div class="icon">🎹</div>
+            <div class="title">Klahvide klaver</div>
+            <div class="desc">Heli tekitamine trükkimisel.</div>
+        </a>
+
+        <a href="teleport.html" class="card">
+            <div class="number">20</div>
+            <div class="icon">🌀</div>
+            <div class="title">Teleport-efekt</div>
+            <div class="desc">Ekraani servast telepordi efekt.</div>
+        </a>
+    </div>
+
+</body>
+</html>

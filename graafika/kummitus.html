@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Trükkimise kummitus</title>
+    <style>
+        body { background: #222; color: #0f0; font-family: 'Courier New', monospace; padding: 50px; }
+        #sisendVali { background: transparent; border: none; border-bottom: 2px solid #0f0; color: white; font-size: 1.5rem; outline: none; width: 300px; }
+        #tekstiAla { margin-top: 50px; font-size: 2rem; display: flex; flex-wrap: wrap; }
+        .taht {
+            opacity: 0; transform: translateY(20px);
+            animation: ilmu 0.5s forwards ease-out;
+            margin-right: 2px;
+        }
+        @keyframes ilmu { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <input type="text" id="sisendVali" placeholder="Trüki siia..." autocomplete="off">
+    <div id="tekstiAla"></div>
+
+    <script>
+        const sisend = document.getElementById('sisendVali');
+        const ala = document.getElementById('tekstiAla');
+
+        sisend.addEventListener('input', (e) => {
+            const viimaneTaht = e.data;
+            if (viimaneTaht) {
+                const span = document.createElement('span');
+                span.className = 'taht';
+                span.textContent = viimaneTaht;
+                ala.appendChild(span);
+            }
+        });
+    </script>
+</body>
+</html>

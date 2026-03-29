@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Screen Edge Warp</title>
+    <style>
+        body { background: #222; height: 100vh; margin: 0; overflow: hidden; font-family: sans-serif; }
+        .pall {
+            position: absolute; width: 80px; height: 80px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5253);
+            border-radius: 50%; cursor: grab;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-weight: bold; user-select: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <div class="pall" id="pall">Warp</div>
+
+    <script>
+        const pall = document.getElementById('pall');
+        let x = window.innerWidth / 2, y = window.innerHeight / 2;
+        let lohistab = false;
+
+        // Algasend
+        pall.style.left = `${x - 40}px`;
+        pall.style.top = `${y - 40}px`;
+
+        pall.addEventListener('mousedown', () => lohistab = true);
+        window.addEventListener('mouseup', () => lohistab = false);
+        window.addEventListener('mousemove', (e) => {
+            if (lohistab) {
+                x = e.clientX;
+                y = e.clientY;
+
+                // Telepordi loogika (Pac-Man efekt)
+                if (x < 0) x = window.innerWidth;
+                if (x > window.innerWidth) x = 0;
+                if (y < 0) y = window.innerHeight;
+                if (y > window.innerHeight) y = 0;
+
+                pall.style.left = `${x - 40}px`;
+                pall.style.top = `${y - 40}px`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Teksti varju järgimine</title>
+    <style>
+        body { background: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; overflow: hidden; }
+        .pealkiri { font-size: 5rem; text-transform: uppercase; color: white; transition: text-shadow 0.1s ease; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <h1 class="pealkiri" id="tekst">Päike</h1>
+
+    <script>
+        const tekst = document.getElementById('tekst');
+
+        window.addEventListener('mousemove', (e) => {
+            const ala = tekst.getBoundingClientRect();
+            const keskX = ala.left + ala.width / 2;
+            const keskY = ala.top + ala.height / 2;
+
+            // Arvutame nihke vastassuunas (kus hiir, seal päike)
+            const niheX = (keskX - e.clientX) / 20; 
+            const niheY = (keskY - e.clientY) / 10;
+            const hägusus = Math.abs(niheX) + Math.abs(niheY);
+
+            tekst.style.textShadow = `${niheX}px ${niheY}px ${hägusus}px rgba(0,0,0,0.3)`;
+        });
+    </script>
+</body>
+</html>

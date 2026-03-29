@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Heliga teemavahetus</title>
+    <style>
+        :root { --taust: #ffffff; --tekst: #000000; }
+        body.tume-reziim { --taust: #1a1a1a; --tekst: #ffffff; }
+        body { 
+            background-color: var(--taust); color: var(--tekst); 
+            transition: background 0.3s; display: flex; 
+            justify-content: center; align-items: center; height: 100vh; margin: 0;
+        }
+        button { padding: 15px 30px; cursor: pointer; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <button id="teemaNupp">Vaheta teemat</button>
+
+    <script>
+        const nupp = document.getElementById('teemaNupp');
+        const helikontekst = new (window.AudioContext || window.webkitAudioContext)();
+
+        const teeKlopsatust = () => {
+            const ostsillaator = helikontekst.createOscillator();
+            const gainNode = helikontekst.createGain();
+            ostsillaator.connect(gainNode);
+            gainNode.connect(helikontekst.destination);
+            
+            ostsillaator.type = 'sine';
+            ostsillaator.frequency.setValueAtTime(800, helikontekst.currentTime);
+            gainNode.gain.setValueAtTime(0.1, helikontekst.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, helikontekst.currentTime + 0.1);
+            
+            ostsillaator.start();
+            ostsillaator.stop(helikontekst.currentTime + 0.1);
+        };
+
+        nupp.addEventListener('click', () => {
+            document.body.classList.toggle('tume-reziim');
+            teeKlopsatust();
+        });
+    </script>
+</body>
+</html> 

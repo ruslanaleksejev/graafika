@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-Index Shuffle</title>
+    <style>
+        body { background: #ddd; height: 100vh; margin: 0; padding: 50px; position: relative; font-family: sans-serif; }
+        .kast {
+            width: 200px; height: 200px; border-radius: 15px;
+            position: absolute; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-weight: bold; font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kast:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    
+    <div class="kast" style="background: #ff4757; top: 100px; left: 100px;">Kihid 1</div>
+    <div class="kast" style="background: #2ed573; top: 150px; left: 150px;">Kihid 2</div>
+    <div class="kast" style="background: #1e90ff; top: 200px; left: 200px;">Kihid 3</div>
+    <div class="kast" style="background: #ffa502; top: 250px; left: 250px;">Kihid 4</div>
+
+    <script>
+        let maksimaalneZ = 1;
+
+        document.querySelectorAll('.kast').forEach(kast => {
+            kast.addEventListener('mousedown', () => {
+                maksimaalneZ++;
+                kast.style.zIndex = maksimaalneZ;
+            });
+        });
+    </script>
+</body>
+</html>

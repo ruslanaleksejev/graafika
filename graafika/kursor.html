@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Kohandatud kursor</title>
+    <style>
+        body { background: #1a1a1a; cursor: none; height: 100vh; overflow: hidden; color: white; display: flex; justify-content: center; align-items: center; }
+        #minuKursor {
+            position: fixed; width: 40px; height: 40px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            border-radius: 10px; pointer-events: none;
+            z-index: 9999; transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp" style="cursor: pointer;">← Tagasi</a>
+    <h1>Sinu kursor on nüüd pöörlev ruut</h1>
+    <div id="minuKursor"></div>
+
+    <script>
+        const kursor = document.getElementById('minuKursor');
+        let poore = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            poore += 5; // Pöörleme liikumisel
+            kursor.style.left = `${e.clientX - 20}px`;
+            kursor.style.top = `${e.clientY - 20}px`;
+            kursor.style.transform = `rotate(${poore}deg)`;
+        });
+    </script>
+</body>
+</html>

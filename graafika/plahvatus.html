@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Klõpsu plahvatus</title>
+    <style>
+        body { margin: 0; height: 100vh; background: #121212; overflow: hidden; }
+        .osake {
+            position: absolute; width: 10px; height: 10px; background: #ffcc00;
+            border-radius: 50%; pointer-events: none;
+            animation: lendamine 0.7s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        @keyframes lendamine {
+            to { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" class="tagasi-nupp">← Tagasi laborisse</a>
+
+<style>
+    .tagasi-nupp {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-family: sans-serif;
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        transition: background 0.3s;
+    }
+    .tagasi-nupp:hover { background: rgba(255, 255, 255, 0.4); }
+</style>
+
+    <script>
+        window.addEventListener('click', (üritus) => {
+            for (let i = 0; i < 20; i++) {
+                const osake = document.createElement('div');
+                osake.className = 'osake';
+                osake.style.left = `${üritus.clientX}px`;
+                osake.style.top = `${üritus.clientY}px`;
+
+                const nurk = Math.random() * Math.PI * 2;
+                const jõud = Math.random() * 200 + 50;
+                
+                osake.style.setProperty('--dx', `${Math.cos(nurk) * jõud}px`);
+                osake.style.setProperty('--dy', `${Math.sin(nurk) * jõud}px`);
+
+                document.body.appendChild(osake);
+                osake.addEventListener('animationend', () => osake.remove());
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Key-Sound Piano</title>
+    <style>
+        body { background: #1a1a1a; color: #0f0; font-family: 'Courier New', monospace; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        h1 { font-size: 2rem; text-shadow: 0 0 10px #0f0; }
+        #sisend { background: transparent; border: 2px solid #0f0; color: #0f0; padding: 15px; font-size: 1.5rem; outline: none; width: 400px; text-align: center; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <h1>Trüki midagi, et kuulata heli</h1>
+    <input type="text" id="sisend" placeholder="Hakka trükkima..." autocomplete="off">
+
+    <script>
+        const helikontekst = new (window.AudioContext || window.webkitAudioContext)();
+
+        const teeHeli = () => {
+            const ostsillaator = helikontekst.createOscillator();
+            const gainNode = helikontekst.createGain();
+            ostsillaator.connect(gainNode);
+            gainNode.connect(helikontekst.destination);
+            
+            // Juhuslik tüüp: sine, square, sawtooth, triangle
+            const tyybid = ['sine', 'square', 'triangle'];
+            ostsillaator.type = tyybid[Math.floor(Math.random() * tyybid.length)];
+            
+            // Juhuslik sagedus (noot) vahemikus 200 kuni 800 Hz
+            const sagedus = Math.random() * 600 + 200;
+            ostsillaator.frequency.setValueAtTime(sagedus, helikontekst.currentTime);
+            
+            // Lühike heli (piu)
+            gainNode.gain.setValueAtTime(0.1, helikontekst.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, helikontekst.currentTime + 0.1);
+            
+            ostsillaator.start();
+            ostsillaator.stop(helikontekst.currentTime + 0.1);
+        };
+
+        window.addEventListener('keydown', (e) => {
+            // Ära tee heli, kui vajutatakse juhtklahve (nt. Backspace, Enter)
+            if (e.key.length === 1) { teeHeli(); }
+        });
+    </script>
+</body>
+</html>

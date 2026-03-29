@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto-kaose rotatsioon</title>
+    <style>
+        body { background: #0f172a; display: flex; flex-wrap: wrap; gap: 50px; padding: 100px; justify-content: center; overflow: hidden; }
+        .ujuv-kast {
+            width: 120px; height: 120px; background: rgba(255,255,255,0.1);
+            border: 2px solid #38bdf8; border-radius: 15px;
+            display: flex; justify-content: center; align-items: center;
+            color: #38bdf8; font-family: sans-serif; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <div class="ujuv-kast">Ujub</div>
+    <div class="ujuv-kast">Pöörleb</div>
+    <div class="ujuv-kast">Liigub</div>
+    <div class="ujuv-kast">Kaos</div>
+
+    <script>
+        const kastid = document.querySelectorAll('.ujuv-kast');
+        const andmed = Array.from(kastid).map(() => ({
+            nurk: 0,
+            kiirus: (Math.random() * 2 - 1) * 2 // Juhuslik kiirus vahemikus -2 kuni 2
+        }));
+
+        const animeeri = () => {
+            kastid.forEach((kast, i) => {
+                andmed[i].nurk += andmed[i].kiirus;
+                kast.style.transform = `rotate(${andmed[i].nurk}deg) translateY(${Math.sin(andmed[i].nurk/10) * 10}px)`;
+            });
+            requestAnimationFrame(animeeri);
+        };
+        animeeri();
+    </script>
+</body>
+</html>

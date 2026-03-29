@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Kursori jäljed</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #0a0a0a; height: 100vh; }
+        .säde {
+            position: absolute;
+            background: radial-gradient(circle, #00f2ff, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: kadumine 0.8s forwards ease-out;
+        }
+        @keyframes kadumine {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="tagasi-nupp">← Tagasi laborisse</a>
+
+<style>
+    .tagasi-nupp {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-family: sans-serif;
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        transition: background 0.3s;
+    }
+    .tagasi-nupp:hover { background: rgba(255, 255, 255, 0.4); }
+</style>
+    <script>
+        const looJälg = (x, y) => {
+            const säde = document.createElement('div');
+            säde.className = 'säde';
+            const suurus = Math.random() * 15 + 5;
+            
+            säde.style.width = `${suurus}px`;
+            säde.style.height = `${suurus}px`;
+            säde.style.left = `${x - suurus/2}px`;
+            säde.style.top = `${y - suurus/2}px`;
+
+            document.body.appendChild(säde);
+            setTimeout(() => säde.remove(), 800);
+        };
+
+        window.addEventListener('mousemove', (e) => looJälg(e.clientX, e.clientY));
+    </script>
+</body>
+</html>

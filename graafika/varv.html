@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Splash</title>
+    <style>
+        body { background: #fff; margin: 0; height: 100vh; overflow: hidden; }
+        .splash {
+            position: absolute; border-radius: 50%;
+            pointer-events: none; opacity: 0.6;
+            transform: scale(0); transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp" style="color: black;">← Tagasi</a>
+    <script>
+        let aktiivneSplash = null;
+        let suurus = 0;
+        let intervall = null;
+
+        window.addEventListener('mousedown', (e) => {
+            if (e.target.tagName === 'A') return;
+
+            aktiivneSplash = document.createElement('div');
+            aktiivneSplash.className = 'splash';
+            
+            const varv = `hsl(${Math.random() * 360}, 70%, 50%)`;
+            aktiivneSplash.style.backgroundColor = varv;
+            aktiivneSplash.style.left = `${e.clientX}px`;
+            aktiivneSplash.style.top = `${e.clientY}px`;
+            
+            document.body.appendChild(aktiivneSplash);
+            
+            suurus = 0;
+            intervall = setInterval(() => {
+                suurus += 10;
+                aktiivneSplash.style.width = `${suurus}px`;
+                aktiivneSplash.style.height = `${suurus}px`;
+                aktiivneSplash.style.left = `${e.clientX - suurus / 2}px`;
+                aktiivneSplash.style.top = `${e.clientY - suurus / 2}px`;
+                aktiivneSplash.style.transform = `scale(1)`;
+            }, 10);
+        });
+
+        window.addEventListener('mouseup', () => {
+            clearInterval(intervall);
+            if (aktiivneSplash) {
+                aktiivneSplash.style.transition = 'opacity 1s';
+                aktiivneSplash.style.opacity = '0';
+                setTimeout(() => aktiivneSplash.remove(), 1000);
+            }
+        });
+    </script>
+</body>
+</html>

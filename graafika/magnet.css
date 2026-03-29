@@ -1,0 +1,30 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f2f5;
+}
+
+.konteiner {
+    display: flex;
+    gap: 20px;
+}
+
+.magnet-nupp {
+    padding: 20px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background-color: #6200ee;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.1s ease-out, background-color 0.3s;
+}
+
+.magnet-nupp:hover {
+    background-color: #3700b3;
+}

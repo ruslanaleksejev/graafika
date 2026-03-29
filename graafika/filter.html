@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtri vahetus</title>
+    <style>
+        body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .pilt {
+            width: 500px; height: 300px;
+            background: url('https://picsum.photos/500/300') center/cover;
+            filter: grayscale(100%);
+            transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 5px solid white;
+            border-radius: 10px;
+        }
+        .pilt:hover {
+            filter: grayscale(0%) invert(100%) hue-rotate(180deg) brightness(1.5);
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <div class="pilt"></div>
+</body>
+</html>

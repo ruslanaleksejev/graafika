@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Raputa ja taasta</title>
+    <style>
+        body { background: #f0f0f0; overflow: hidden; height: 100vh; font-family: sans-serif; margin: 0; }
+        .tagasi-nupp, .taasta-nupp {
+            position: fixed; padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none; z-index: 1000;
+        }
+        .tagasi-nupp { top: 20px; left: 20px; background: #333; color: white; text-decoration: none; }
+        .taasta-nupp { top: 20px; right: 20px; background: #28a745; color: white; display: none; }
+        .konteiner { padding: 100px; text-align: center; }
+        .element { 
+            display: inline-block; padding: 20px; background: white; margin: 10px; 
+            border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.8s cubic-bezier(0.5, 0, 0.5, 1);
+        }
+        .kukub { transform: translateY(120vh) rotate(45deg) !important; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <button id="taastaNupp" class="taasta-nupp">Taasta elemendid</button>
+
+    <div class="konteiner">
+        <div class="element">Andmeplokk 1</div>
+        <div class="element">Andmeplokk 2</div>
+        <div class="element">Andmeplokk 3</div>
+        <h2>Raputa hiirt kiiresti!</h2>
+    </div>
+
+    <script>
+        let viimaneX = 0;
+        const taastaNupp = document.getElementById('taastaNupp');
+
+        window.addEventListener('mousemove', (e) => {
+            let kiirus = Math.abs(e.clientX - viimaneX);
+            viimaneX = e.clientX;
+            if (kiirus > 150) {
+                document.querySelectorAll('.element').forEach(el => el.classList.add('kukub'));
+                taastaNupp.style.display = 'block';
+            }
+        });
+
+        taastaNupp.addEventListener('click', () => {
+            document.querySelectorAll('.element').forEach(el => el.classList.remove('kukub'));
+            taastaNupp.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

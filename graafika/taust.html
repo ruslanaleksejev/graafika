@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Dünaamiline taust</title>
+    <style>
+        body { margin: 0; height: 100vh; transition: background 0.2s linear; display: flex; justify-content: center; align-items: center; }
+        h1 { font-family: sans-serif; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi laborisse</a>
+
+<style>
+    .tagasi-nupp {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-family: sans-serif;
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        transition: background 0.3s;
+    }
+    .tagasi-nupp:hover { background: rgba(255, 255, 255, 0.4); }
+</style>
+    <h1>Liiguta hiirt, et muuta värvi</h1>
+    <script>
+        window.addEventListener('mousemove', (e) => {
+            const r = Math.round((e.clientX / window.innerWidth) * 255);
+            const g = Math.round((e.clientY / window.innerHeight) * 255);
+            const b = 200; 
+            document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        });
+    </script>
+</body>
+</html>

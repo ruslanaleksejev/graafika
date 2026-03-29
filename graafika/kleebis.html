@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Sticker Slap</title>
+    <style>
+        body { background: #e0e0e0; height: 100vh; overflow: hidden; margin: 0; }
+        .kleebis {
+            position: absolute; font-size: 3rem; user-select: none;
+            pointer-events: none; transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="tagasi-nupp">← Tagasi</a>
+    <script>
+        const kleebised = ['🚀', '⭐', '🍦', '🍕', '🐱', '🌈', '🔥', '💎'];
+        
+        window.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') return; // Ära pane kleebist nupule
+            
+            const larakas = document.createElement('div');
+            larakas.className = 'kleebis';
+            larakas.textContent = kleebised[Math.floor(Math.random() * kleebised.length)];
+            
+            const nurk = Math.random() * 60 - 30; // Juhuslik kalle
+            larakas.style.left = `${e.clientX - 25}px`;
+            larakas.style.top = `${e.clientY - 25}px`;
+            larakas.style.transform = `rotate(${nurk}deg) scale(0)`;
+            
+            document.body.appendChild(larakas);
+            
+            // Väike viivitus sujuva ilmumise jaoks
+            setTimeout(() => { larakas.style.transform = `rotate(${nurk}deg) scale(1)`; }, 10);
+        });
+    </script>
+</body>
+</html>

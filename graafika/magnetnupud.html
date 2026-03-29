@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Magnetnupud</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; gap: 30px; background: #f0f0f0; margin: 0; }
+        .magnet-nupp {
+            padding: 20px 40px; border: none; border-radius: 15px;
+            background: #6200ee; color: white; font-weight: bold;
+            cursor: pointer; transition: transform 0.15s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<a href="index.html" class="tagasi-nupp">← Tagasi laborisse</a>
+
+<style>
+    .tagasi-nupp {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-family: sans-serif;
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        transition: background 0.3s;
+    }
+    .tagasi-nupp:hover { background: rgba(255, 255, 255, 0.4); }
+</style>
+<body>
+    <button class="magnet-nupp">Nupp A</button>
+    <button class="magnet-nupp">Nupp B</button>
+
+    <script>
+        const nupud = document.querySelectorAll('.magnet-nupp');
+
+        window.addEventListener('mousemove', (üritus) => {
+            nupud.forEach(nupp => {
+                const ala = nupp.getBoundingClientRect();
+                const keskX = ala.left + ala.width / 2;
+                const keskY = ala.top + ala.height / 2;
+
+                const dx = üritus.clientX - keskX;
+                const dy = üritus.clientY - keskY;
+                const kaugus = Math.sqrt(dx*dx + dy*dy);
+
+                if (kaugus < 120) {
+                    nupp.style.transform = `translate(${dx * 0.4}px, ${dy * 0.4}px)`;
+                } else {
+                    nupp.style.transform = `translate(0, 0)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
